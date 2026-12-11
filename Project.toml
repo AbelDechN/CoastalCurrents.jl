@@ -22,6 +22,7 @@ Interpolations = "a98d9a8b-a2ab-59e6-89dd-64a1c18fca59"
 JLD2 = "033835bb-8acc-5ee8-8aae-3f567f8a3819"
 JSON3 = "0f8b85d8-7281-11e9-16c2-39a750bddbf1"
 MAT = "23992714-dd62-5051-b70f-ba57cb901cac"
+MbedTLS_jll = "c8ffd9c3-330d-5841-b78e-0817d7145fa1"
 NCDatasets = "85f8d34a-cbdd-5861-8df4-14fed0d494ab"
 OceanPlot = "5b812ae1-0d5a-57ac-b54f-5a05511cf0ee"
 PhysOcean = "3725be50-bbbd-5592-92c3-2f0e82159c3e"
@@ -38,9 +39,12 @@ TypedTables = "9d95f2ec-7b3d-5a63-8d20-e2491e220bb9"
 [sources]
 DIVAnd_HFRadar = {rev = "master", url = "https://github.com/gher-uliege/DIVAnd_HFRadar.jl"}
 OceanPlot = {rev = "master", url = "https://github.com/gher-uliege/OceanPlot.jl"}
+PhysOcean = {rev = "master", url = "https://github.com/gher-uliege/PhysOcean.jl"}
 
 [compat]
 DIVAnd = "2.7.13"
 DIVAnd_HFRadar = "0.1.0"
+MbedTLS_jll = "2.28.2"
 NCDatasets = "0.14.10"
 OceanPlot = "0.1.0"
+PyPlot = "2.11.6"

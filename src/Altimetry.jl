@@ -156,7 +156,7 @@ end
 Recursive download of all files under the FTP `url` using the provided
 credentials. Set the maximum number of subdirectories that this script
 will recurse into to is 5  (`download_level`).
-The download is skippped if the files are already present (unless force is
+The download is skipped if the files are already present (unless force is
 `true`).
 """
 function download(url,basedir,username,password; download_level = 5, force = false)
