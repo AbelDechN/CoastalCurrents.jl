@@ -58,4 +58,53 @@ using CoastalCurrents.Altimetry: perp_velocity
     lonc,latc,u,v = perp_velocity(lon,lat,adt)
     @test u[1] > 0
     @test v[1] > 0
+
+    datadir = "../data/"
+    datafile = joinpath(datadir, "dt_europe_al_phy_l3_1hz_20150301_20240205.nc")
+
+    thedate = Altimetry.getdate(datafile)  
+    @test thedate == Date(2015, 3, 1)
+
+    try
+        thedate = Altimetry.getdate("badfile.txt")
+    catch err
+    end
+
+    @test err isa Base.ExceptionStack
+
+    # Ensure the region of interest if conserved
+    regionname = "Mediterranean Sea"
+    lonmin, lonmax, latmin, latmax = regiondomains[regionname]
+
+    # Build grid
+    dlon = 0.25
+    dlat = 0.25               # Resolutions (don't need to be equal)
+    lonr = lonmin:dlon:lonmax
+    latr = latmin:dlat:latmax
+
+    sla, slaf, mdt, lon, lat, time, id =
+    Altimetry.load([datafile], lonr, latr, Altimetry.mission_ids);
+
+    @test length(sla) == 431
+    @test isapprox(sla[1], 0.007; atol = 1e-7)
+    @test isapprox(slaf[1], -0.013; atol = 1e-7)
+    @test isapprox(mdt[1], 0.019; atol = 1e-7)
+    @test isapprox(lon[1], 26.420908; atol = 1e-7)
+    @test isapprox(lat[1], 31.551829; atol = 1e-7)
+    @test time[1] == DateTime(2015, 3, 01, 3, 56, 54, 904)
+
+    # Test reading a list of files
+    datafilelist =
+    joinpath.(
+        datadir,
+        [
+            "dt_europe_j3n_phy_l3_1hz_20250101_20250918.nc",
+            "dt_europe_al_phy_l3_1hz_20150301_20240205.nc",
+        ],
+    )
+
+    sla, slaf, mdt, lon, lat, time, id =
+    Altimetry.load(datafilelist, lonr, latr, Altimetry.mission_ids);
+
+    @test length(sla) == 679
 end

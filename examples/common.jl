@@ -1,5 +1,8 @@
 using Downloads: download
 
+# Take credentials from environment variables
+CMEMSuser = ENV["COPERNICUSMARINE_SERVICE_USERNAME"]
+CMEMSpass = ENV["COPERNICUSMARINE_SERVICE_PASSWORD"]
 
 # Files and Directories
 projectdir = "/home/jovyan/CoastalCurrents"
@@ -50,7 +53,7 @@ dlat = 0.25               # Resolutions (don't need to be equal)
 lonr = lonmin:dlon:lonmax        
 latr = latmin:dlat:latmax        
 
-product_id_altymetry = "SEALEVEL_EUR_PHY_L3_MY_008_061"        # Altimetry dataset
+product_id_altimetry = "SEALEVEL_EUR_PHY_L3_MY_008_061"        # Altimetry dataset
 product_id_DRIFT_HFR = "INSITU_GLO_PHY_UV_DISCRETE_MY_014_033" # Drifters and HFRadar dataset
 
 # useful macro to shut down outputs of the functions
@@ -67,10 +70,7 @@ macro silent(expr)
     end
 end
 
-
-
 # Mask and bathymetry in basedir
-
 bathname = joinpath(basedir,"gebco_30sec_4.nc")
 bathisglobal = true
 

@@ -23,11 +23,15 @@ const mission_ids = ["e1", "e1g", "e2", "tp", "tpn", "g2", "j1", "j1n", "j1g",
 
 
 function getdate(fname)
-    try
-        Date(split(basename(fname), "_")[6], "yyyymmdd")
-    catch
+     
+    re = r"(\d{4})(\d{2})(\d{2})"
+    df = dateformat"yyyymmdd"
+    m = match(re, basename(fname))
+    if isnothing(m)
         error("unable to parse $fname")
-    end
+    else
+        Date(m.match, df)  
+    end    
 end
 
 getpn(fname, mission_ids) = findfirst(mission_ids .== split(basename(fname), "_")[3])
@@ -156,7 +160,7 @@ end
 
 Recursive download of all files under the FTP `url` using the provided
 credentials. Set the maximum number of subdirectories that this script
-will recurse into to is 5  (`download_level`).
+will recurse into to is 5 (`download_level`).
 The download is skipped if the files are already present (unless force is
 `true`).
 """
